@@ -282,8 +282,11 @@ h2 {
     border-color: rgba(255, 255, 255, 0.2);
 }
 
-.result-item canvas {
+.result-item img {
+    display: block;
     width: 100%;
+    height: auto;
+    -webkit-touch-callout: default;  /* iOS 길게 눌러 저장 메뉴 허용 */
     border-radius: 12px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
@@ -441,25 +444,34 @@ h2 {
         width: 100%;
     }
     
+    /* 모바일에서도 인스타 피드처럼 3열로 보여주고 항목을 작게 */
     .result-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
     }
     
     .result-item {
-        padding: 15px;
+        padding: 6px;
+        gap: 6px;
+        border-radius: 10px;
+    }
+    
+    .result-item img {
+        border-radius: 6px;
     }
     
     .result-item button {
         width: 100%;
-        padding: 12px 24px;
-        font-size: 0.95em;
+        padding: 8px 2px;
+        font-size: 0.8em;
+        white-space: nowrap;
     }
     
-    .result-item small {
-        display: block;
+    .save-hint {
         text-align: center;
-        margin-top: 5px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.85em;
+        margin: -24px 0 16px;
     }
     
     .button-group {
