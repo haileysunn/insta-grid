@@ -332,27 +332,42 @@ h2 {
     display: block;
 }
 
+/* 광고 영역: 광고가 실제로 채워졌을 때(.ad-filled)만 보인다.
+   display:none으로 숨기면 AdSense가 너비 0으로 인식해 광고를 요청하지 않으므로,
+   너비는 유지하고 높이·여백·테두리만 없앤다.
+   AdSense는 광고를 채우기 전에도 <ins>에 높이를 잡아두므로 max-height로 잘라낸다. */
 .ad-container {
-    margin: 30px 0;
-    min-height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px dashed rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 20px;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    max-height: 0;
+    overflow: hidden;
+    border: none;
+    background: none;
+    text-align: center;
 }
 
-.ad-top {
+.ad-container.ad-filled {
+    max-height: none;
+    overflow: visible;
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.ad-top.ad-filled {
     margin-bottom: 40px;
 }
 
-.ad-middle {
+.ad-middle.ad-filled {
     margin: 40px 0;
 }
 
-.ad-bottom {
+.ad-bottom.ad-filled {
     margin-top: 40px;
 }
 
@@ -487,9 +502,8 @@ h2 {
         font-size: 1.3em;
     }
     
-    .ad-container {
+    .ad-container.ad-filled {
         margin: 20px 0;
-        min-height: 80px;
         padding: 15px;
     }
 }

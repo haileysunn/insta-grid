@@ -395,6 +395,19 @@ async function processImage() {
 
     document.getElementById('editorSection').style.display = 'none';
     resultSection.style.display = 'block';
+    requestResultAd();
+}
+
+// 결과 화면 광고는 화면이 보인 뒤 한 번만 요청한다.
+let resultAdRequested = false;
+function requestResultAd() {
+    if (resultAdRequested) return;
+    resultAdRequested = true;
+    try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+    } catch (e) {
+        // 광고 스크립트 오류는 기능에 영향 없도록 무시
+    }
 }
 
 function clearResults() {
@@ -457,3 +470,19 @@ function reset() {
     CANVAS_HEIGHT = PIECE_HEIGHT;
     changeRows(1);
 }
+
+// 광고가 실제로 채워진 영역만 보이게 한다.
+// AdSense는 처리 후 <ins>에 data-ad-status="filled" | "unfilled"를 붙인다.
+// 광고 차단, 미승인, 광고 없음 등으로 채워지지 않으면 영역이 접힌 상태로 남는다.
+function watchAdSlots() {
+    document.querySelectorAll('.ad-container').forEach(container => {
+        const slot = container.querySelector('ins.adsbygoogle');
+        if (!slot) return;
+        const update = () => {
+            container.classList.toggle('ad-filled', slot.getAttribute('data-ad-status') === 'filled');
+        };
+        update();
+        new MutationObserver(update).observe(slot, { attributes: true, attributeFilter: ['data-ad-status'] });
+    });
+}
+watchAdSlots();

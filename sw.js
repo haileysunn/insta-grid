@@ -1,4 +1,4 @@
-const CACHE_NAME = 'instagrid-v3';
+const CACHE_NAME = 'instagrid-v5';
 const urlsToCache = [
   '/',
   '/index.html',
